@@ -87,7 +87,7 @@ public class Reader {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != getClass()) return false;
+        if (!(o instanceof Reader)) return false;
         Reader reader = (Reader) o;
         return cardId.equals(reader.cardId);
     }

@@ -48,19 +48,6 @@ public class ReadingRoomIssuance extends Issuance {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != getClass()) return false;
-        if (!super.equals(o)) return false;
-        return true; // Упрощенное равенство ID
-    }
-
-    @Override
-    public int hashCode() {
-        return super.hashCode();
-    }
-
-    @Override
     public String toString() {
         return "Выдача в читальный зал{" +
                 "id='" + getIssuanceId() + '\'' +

@@ -53,8 +53,9 @@ public class Library {
     }
 
     public Reader findReaderByCardId(String cardId) {
+        String id = cardId == null ? "" : cardId.trim();
         for (Reader r : readers) {
-            if (r.getCardId().equalsIgnoreCase(cardId)) return r;
+            if (r.getCardId().equalsIgnoreCase(id)) return r;
         }
         throw new ReaderNotFoundException(cardId);
     }
@@ -70,6 +71,10 @@ public class Library {
         Book b = findBookByIsbn(isbn);
         if (r.getActiveOrder() != null) throw new InvalidInputException("У читателя уже есть активный заказ");
         if (!b.isAvailable()) throw new BookNotAvailableException(isbn);
+        for (Reader other : readers) {
+            Order active = other.getActiveOrder();
+            if (active != null && active.getBook().equals(b)) throw new BookNotAvailableException(isbn);
+        }
         Order o = new Order(UUID.randomUUID().toString(), r, b);
         r.addOrder(o);
         return o;
@@ -81,6 +86,9 @@ public class Library {
         if (!b.isAvailable()) throw new BookNotAvailableException(isbn);
         Issuance issuance;
         if (type == IssuanceType.SUBSCRIPTION) {
+            if (loanDays <= 0 || loanDays > config.getMaxSubscriptionDays()) {
+                throw new InvalidInputException("Срок выдачи должен быть от 1 до " + config.getMaxSubscriptionDays() + " дней");
+            }
             issuance = new SubscriptionIssuance(b, r, librarian, loanDays);
         } else if (type == IssuanceType.READING_ROOM) {
             issuance = new ReadingRoomIssuance(b, r, librarian);
@@ -88,7 +96,7 @@ public class Library {
         issuances.add(issuance);
         b.setStatus(BookStatus.ISSUED);
         Order active = r.getActiveOrder();
-        if (active != null) active.setStatus(OrderStatus.COMPLETED);
+        if (active != null && active.getBook().equals(b)) active.setStatus(OrderStatus.COMPLETED);
         return issuance;
     }
 

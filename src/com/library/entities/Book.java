@@ -81,7 +81,7 @@ public class Book {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != getClass()) return false;
+        if (!(o instanceof Book)) return false;
         Book book = (Book) o;
         return isbn.equals(book.isbn);
     }
@@ -95,7 +95,7 @@ public class Book {
     public String toString() {
         return "Книга{" +
                 "ISBN='" + isbn + '\'' +
-                ", '" + title + '\'' +
+                ", название='" + title + '\'' +
                 ", автор='" + author + '\'' +
                 ", статус=" + status +
                 '}';

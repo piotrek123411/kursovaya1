@@ -20,7 +20,8 @@ src/com/library/
 └── util/                     # DataLoader (чтение данных из файлов), LibraryConfig
 data/
 ├── books.txt                 # каталог книг: ISBN|Название|Автор
-└── readers.txt               # читатели: Номер билета|ФИО|Телефон
+├── readers.txt               # читатели: Номер билета|ФИО|Телефон
+└── config.txt                # настройки: maxSubscriptionDays
 ```
 
 ## Сборка и запуск
@@ -40,7 +41,13 @@ java -cp out com.library.main.LibraryApp
 ```
 
 Запускать нужно из корня проекта: пути к файлам данных (`data/books.txt`,
-`data/readers.txt`) заданы относительно рабочего каталога.
+`data/readers.txt`, `data/config.txt`) заданы относительно рабочего каталога.
+
+Проверка основных сценариев:
+
+```bash
+java -cp out com.library.SelfCheck
+```
 
 ## Возможности
 

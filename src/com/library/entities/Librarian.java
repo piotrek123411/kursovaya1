@@ -52,7 +52,7 @@ public class Librarian {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != getClass()) return false;
+        if (!(o instanceof Librarian)) return false;
         Librarian that = (Librarian) o;
         return librarianId.equals(that.librarianId);
     }
@@ -67,7 +67,7 @@ public class Librarian {
         return "Библиотекарь{" +
                 "id='" + librarianId + '\'' +
                 ", имя='" + name + '\'' +
-                ", gabinete='" + cabinet + '\'' +
+                ", кабинет='" + cabinet + '\'' +
                 '}';
     }
 }

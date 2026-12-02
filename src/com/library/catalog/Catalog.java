@@ -4,6 +4,7 @@ import com.library.entities.Book;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
@@ -16,9 +17,6 @@ public class Catalog {
 
     /**
      * Конструктор создает пустой каталог.
-        if (findBookByIsbn(book.getIsbn()) != null) {
-            throw new com.library.exceptions.InvalidInputException("Книга с ISBN " + book.getIsbn() + " уже существует в каталоге");
-        }
      */
     public Catalog() {
         this.books = new ArrayList<>();
@@ -69,7 +67,7 @@ public class Catalog {
     public List<Book> findBookByTitle(String title) {
         Objects.requireNonNull(title, "Название не может быть null");
         return books.stream()
-                .filter(b -> b.getTitle().toLowerCase().contains(title.toLowerCase()))
+                .filter(b -> b.getTitle().toLowerCase(Locale.ROOT).contains(title.toLowerCase(Locale.ROOT)))
                 .collect(Collectors.toList());
     }
 
@@ -94,20 +92,6 @@ public class Catalog {
     }
 
     /**
-     * Удаляет книгу из каталога по ISBN.
-     *
-     * @param isbn ISBN книги для удаления
-     * @return true если книга была удалена
-     */
-    public boolean removeBook(String isbn) {
-        Book book = findBookByIsbn(isbn);
-        if (book != null) {
-            return books.remove(book);
-        }
-        return false;
-    }
-
-    /**
      * Возвращает общее количество книг в каталоге.
      *
      * @return количество книг
@@ -119,7 +103,7 @@ public class Catalog {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != getClass()) return false;
+        if (!(o instanceof Catalog)) return false;
         Catalog catalog = (Catalog) o;
         return books.equals(catalog.books);
     }
@@ -131,6 +115,6 @@ public class Catalog {
 
     @Override
     public String toString() {
-        return "Каталог{" + "книгами=" + books + '}';
+        return "Каталог{" + "книги=" + books + '}';
     }
 }

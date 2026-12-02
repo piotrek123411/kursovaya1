@@ -81,7 +81,7 @@ public abstract class Issuance {
      * @return issuanceDate
      */
     public Date getIssuanceDate() {
-        return issuanceDate;
+        return new Date(issuanceDate.getTime());
     }
 
     /**
@@ -119,7 +119,7 @@ public abstract class Issuance {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != getClass()) return false;
+        if (!(o instanceof Issuance)) return false;
         Issuance that = (Issuance) o;
         return issuanceId.equals(that.issuanceId);
     }

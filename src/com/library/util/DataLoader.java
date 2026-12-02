@@ -33,23 +33,31 @@ public class DataLoader {
     public static Catalog loadCatalog() throws IOException {
         Catalog catalog = new Catalog();
         try (BufferedReader reader = new BufferedReader(new FileReader(BOOKS_FILE, StandardCharsets.UTF_8))) {
+            int lineNo = 0;
             String line;
             while ((line = reader.readLine()) != null) {
+                lineNo++;
                 String trimmedLine = line.trim();
                 if (trimmedLine.isEmpty() || trimmedLine.startsWith("#")) {
                     continue;
                 }
                 String[] parts = trimmedLine.split("\\|");
                 if (parts.length < 3) {
+                    System.err.println("Пропущена строка " + lineNo + " в " + BOOKS_FILE + ": " + trimmedLine);
                     continue;
                 }
                 String isbn = parts[0].trim();
                 String title = parts[1].trim();
                 String author = parts[2].trim();
                 if (isbn.isEmpty() || title.isEmpty() || author.isEmpty()) {
+                    System.err.println("Пропущена строка " + lineNo + " в " + BOOKS_FILE + ": пустое поле");
                     continue;
                 }
-                catalog.addBook(new Book(isbn, title, author));
+                try {
+                    catalog.addBook(new Book(isbn, title, author));
+                } catch (IllegalArgumentException e) {
+                    System.err.println("Пропущена строка " + lineNo + " в " + BOOKS_FILE + ": " + e.getMessage());
+                }
             }
         }
         return catalog;
@@ -64,20 +72,24 @@ public class DataLoader {
     public static List<Reader> loadReaders() throws IOException {
         List<Reader> readers = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new FileReader(READERS_FILE, StandardCharsets.UTF_8))) {
+            int lineNo = 0;
             String line;
             while ((line = reader.readLine()) != null) {
+                lineNo++;
                 String trimmedLine = line.trim();
                 if (trimmedLine.isEmpty() || trimmedLine.startsWith("#")) {
                     continue;
                 }
                 String[] parts = trimmedLine.split("\\|");
                 if (parts.length < 3) {
+                    System.err.println("Пропущена строка " + lineNo + " в " + READERS_FILE + ": " + trimmedLine);
                     continue;
                 }
                 String cardId = parts[0].trim();
                 String fullName = parts[1].trim();
                 String phone = parts[2].trim();
                 if (cardId.isEmpty() || fullName.isEmpty()) {
+                    System.err.println("Пропущена строка " + lineNo + " в " + READERS_FILE + ": пустое поле");
                     continue;
                 }
                 readers.add(new Reader(cardId, fullName, phone));

@@ -63,7 +63,7 @@ public class SubscriptionIssuance extends Issuance {
      */
     @Override
     public Date getDueDate() {
-        return dueDate;
+        return new Date(dueDate.getTime());
     }
 
     /**
@@ -73,22 +73,6 @@ public class SubscriptionIssuance extends Issuance {
      */
     public int getLoanDurationDays() {
         return loanDurationDays;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != getClass()) return false;
-        if (!super.equals(o)) return false;
-        SubscriptionIssuance that = (SubscriptionIssuance) o;
-        return loanDurationDays == that.loanDurationDays;
-    }
-
-    @Override
-    public int hashCode() {
-        int result = super.hashCode();
-        result = 31 * result + loanDurationDays;
-        return result;
     }
 
     @Override

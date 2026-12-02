@@ -13,6 +13,8 @@ import com.library.util.DataLoader;
 import com.library.util.LibraryConfig;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Scanner;
 
@@ -20,7 +22,7 @@ public class LibraryApp {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         try {
-            LibraryConfig config = new LibraryConfig();
+            LibraryConfig config = LibraryConfig.load();
             Catalog catalog = DataLoader.loadCatalog();
             List<Reader> readers = DataLoader.loadReaders();
             Librarian librarian = new Librarian("LIB-001", "Федоров Виктор Федорович", "Кабинет 1");
@@ -77,12 +79,13 @@ public class LibraryApp {
         Book book = library.findBookByIsbn(isbn);
         System.out.println("Найдено: " + book);
     }
-private static void findBookByTitle(Library library, Scanner scanner) {
+
+    private static void findBookByTitle(Library library, Scanner scanner) {
         System.out.print("Введите название (или его часть): ");
         String title = scanner.nextLine().trim();
         if (title.isEmpty()) throw new InvalidInputException("Название не может быть пустым");
         Catalog catalog = library.getCatalog();
-        java.util.List<Book> found = catalog.findBookByTitle(title);
+        List<Book> found = catalog.findBookByTitle(title);
         if (found.isEmpty()) {
             System.out.println("Книги с таким названием не найдены.");
         } else {
@@ -137,10 +140,29 @@ private static void findBookByTitle(Library library, Scanner scanner) {
     }
 
     private static void returnBook(Library library, Scanner scanner) {
+        showActiveIssuances(library);
         System.out.print("Введите идентификатор выдачи: ");
         String issuanceId = scanner.nextLine().trim();
         if (issuanceId.isEmpty()) throw new InvalidInputException("Идентификатор не может быть пустым");
         Issuance issuance = library.returnBook(issuanceId);
+        if (issuance.getDueDate() != null && issuance.getDueDate().before(new Date())) {
+            System.out.println("Внимание: книга возвращена с просрочкой.");
+        }
         System.out.println("Книга возвращена: " + issuance);
+    }
+
+    private static void showActiveIssuances(Library library) {
+        List<Issuance> active = new ArrayList<>();
+        for (Issuance i : library.getIssuances()) {
+            if (!i.isCompleted()) active.add(i);
+        }
+        if (active.isEmpty()) {
+            System.out.println("Активных выдач нет.");
+            return;
+        }
+        System.out.println("\n--- Активные выдачи ---");
+        for (Issuance i : active) {
+            System.out.println(i.getIssuanceId() + " | " + i.getBook().getTitle() + " | " + i.getReader().getFullName());
+        }
     }
 }

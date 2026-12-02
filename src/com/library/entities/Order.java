@@ -61,7 +61,7 @@ public class Order {
      * @return orderDate
      */
     public Date getOrderDate() {
-        return orderDate;
+        return new Date(orderDate.getTime());
     }
 
     /**
@@ -94,7 +94,7 @@ public class Order {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != getClass()) return false;
+        if (!(o instanceof Order)) return false;
         Order order = (Order) o;
         return orderId.equals(order.orderId);
     }
